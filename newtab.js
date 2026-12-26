@@ -12,7 +12,8 @@ var BUILTIN_ENGINES = {
   zh:   ["知乎",        "https://www.zhihu.com/search?type=content&q="],
   yt:   ["YouTube",     "https://www.youtube.com/results?search_query="],
   ydx:  ["Yandex",      "https://yandex.com/search/?text="],
-  px:   ["pixiv",       "https://www.pixiv.net/search?word="],
+  // /search?word= 无论带什么参数都返回 400，/tags/ 才是现在的入口
+  px:   ["pixiv",       "https://www.pixiv.net/tags/%s"],
   iw:   ["iwara",       "https://www.iwara.tv/search?query=%s"]
 };
 
