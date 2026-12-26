@@ -167,4 +167,4 @@ pwsh build/verify-package.ps1  # 校验包内引用，并用真实扩展加载�
 上架前必须准备：隐私政策 URL（用了 `history`/`bookmarks` 时 Chrome 强制要求）、5 张 1280×800 截图、逐条权限理由（见下方权限表）。
 ## 许可证
 
-[MIT-NC 1.1](LICENSE) © 2026 BaihaWhite —— 非商业用途可自由使用、修改、分发；商业用途需事先书面许可。
+[MIT-NC 1.2](LICENSE) © 2026 BaihaWhite —— 非商业用途可自由使用、修改、分发；商业用途需事先书面许可。
