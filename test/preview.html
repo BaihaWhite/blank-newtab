@@ -64,6 +64,16 @@
       <select id="engine-sel" class="select"></select>
     </div>
 
+    <div class="set-row set-col">
+      <div class="set-label">自定义引擎</div>
+      <div class="engine-add">
+        <input id="engine-name-in" class="input name" type="text" placeholder="名称" maxlength="18" autocomplete="off" spellcheck="false" />
+        <input id="engine-url-in" class="input" type="text" placeholder="地址，%s 代表关键词" autocomplete="off" spellcheck="false" />
+        <button id="engine-add-btn" class="mini" type="button">添加</button>
+      </div>
+      <div id="engine-custom-list" class="engine-custom-list"></div>
+    </div>
+
   </section>
 
   <header class="topbar">

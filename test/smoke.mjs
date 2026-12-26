@@ -183,6 +183,16 @@ ctx.settings.engines = [];
 ctx.syncEngines();
 eq("engine: 移除后消失", ctx.ENGINE_KEYS.indexOf("zed"), -1);
 eq("engine: 移除后回落内置", ctx.ENGINES[ctx.DEFAULT_ENGINE][0], "Google");
+
+ctx.settings.engines = [];
+eq("engine: 加一个", ctx.addCustomEngine("Zed", "z.com/?q="), true);
+eq("engine: 自动补协议", ctx.ENGINES.zed[1], "https://z.com/?q=");
+eq("engine: 简写取名字", ctx.settings.engines[0].id, "zed");
+eq("engine: 空名被拒", ctx.addCustomEngine("", "z.com"), false);
+eq("engine: 乱地址被拒", ctx.addCustomEngine("Bad", "not a url"), false);
+ctx.removeCustomEngine("zed");
+eq("engine: 删干净了", ctx.settings.engines.length, 0);
+eq("engine: 删完键表复原", ctx.ENGINE_KEYS.length, 13);
 ctx.setEngine("bd", true);
 eq("engine: switch to baidu", $name.textContent, "百度");
 eq("engine: search row follows", /百度/.test(ctx.buildView("rust")[0].title), true);
