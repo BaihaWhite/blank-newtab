@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "空页 Blank",
+  "version": "0.2.0",
+  "description": "零配置新标签页：一个输入框，直达历史、书签、打开的标签和刚关掉的页面。全本地，不联网。",
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "permissions": ["history", "bookmarks", "sessions", "tabs", "favicon", "storage", "alarms"],
+  "background": { "service_worker": "service_worker.js" },
+  "action": {
+    "default_title": "打开空页",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "minimum_chrome_version": "104"
+}

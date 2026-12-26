@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="color-scheme" content="light dark" />
+  <title>空页</title>
+  <link rel="stylesheet" href="newtab.css" />
+</head>
+<body>
+  <div id="bg" class="bg" aria-hidden="true">
+    <video id="bgv" muted loop playsinline hidden></video>
+    <img id="bgi" alt="" hidden />
+    <div class="bg-scrim"></div>
+  </div>
+
+  <section id="settings" class="settings" hidden>
+    <div class="set-title">设置</div>
+
+    <div class="set-row">
+      <div class="set-label">主题</div>
+      <div class="seg-slider" id="theme-slider" role="radiogroup" aria-label="主题">
+        <span class="seg-pill" id="seg-pill"></span>
+        <button type="button" data-v="light" role="radio" aria-checked="false">亮</button>
+        <button type="button" data-v="auto" role="radio" aria-checked="true">自动</button>
+        <button type="button" data-v="dark" role="radio" aria-checked="false">暗</button>
+      </div>
+    </div>
+
+    <div class="set-row">
+      <div class="set-label">壁纸<em id="wall-name">未设置</em></div>
+      <div class="set-actions">
+        <button id="pick-wall" class="mini" type="button">选择…</button>
+        <button id="clear-wall" class="mini ghost" type="button" hidden>清除</button>
+      </div>
+    </div>
+
+    <div class="set-row">
+      <div class="set-label">压暗</div>
+      <input id="wall-dim" class="range" type="range" min="0" max="90" step="5" value="55" />
+    </div>
+
+    <div class="set-row">
+      <div class="set-label">显示时钟</div>
+      <button id="sw-clock" class="switch" type="button" role="switch" aria-checked="true"><span></span></button>
+    </div>
+
+    <div class="set-row">
+      <div class="set-label">显示秒</div>
+      <button id="sw-secs" class="switch" type="button" role="switch" aria-checked="false"><span></span></button>
+    </div>
+
+    <div class="set-row">
+      <div class="set-label">失焦自动遮罩</div>
+      <button id="sw-blur" class="switch" type="button" role="switch" aria-checked="true"><span></span></button>
+    </div>
+
+    <div class="set-row">
+      <div class="set-label">空输入显示最近关闭</div>
+      <button id="sw-closed" class="switch" type="button" role="switch" aria-checked="true"><span></span></button>
+    </div>
+
+    <div class="set-row">
+      <div class="set-label">默认搜索</div>
+      <select id="engine-sel" class="select"></select>
+    </div>
+
+    <div class="set-row set-col">
+      <div class="set-label">自定义引擎</div>
+      <div class="engine-add">
+        <input id="engine-name-in" class="input name" type="text" placeholder="名称" maxlength="18" autocomplete="off" spellcheck="false" />
+        <input id="engine-url-in" class="input" type="text" placeholder="地址，%s 代表关键词" autocomplete="off" spellcheck="false" />
+        <button id="engine-add-btn" class="mini" type="button">添加</button>
+      </div>
+      <div id="engine-custom-list" class="engine-custom-list"></div>
+    </div>
+
+  </section>
+
+  <header class="topbar">
+    <div id="clock" class="clock"></div>
+    <div class="topright">
+      <div id="timer" class="timer" hidden></div>
+      <button id="gear" class="lock gear" type="button" title="设置" aria-expanded="false">⚙</button>
+      <button id="lock" class="lock" type="button" title="立刻遮罩整页（Esc）">遮罩</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="search">
+      <button id="engine" class="engine" type="button" title="切换搜索引擎（Tab）" aria-expanded="false">
+        <span id="engine-name">Google</span>
+        <span class="engine-caret">▾</span>
+      </button>
+      <span class="caret">&rsaquo;</span>
+      <input id="q" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="搜索、打开、恢复…" />
+      <button id="go" class="go" type="button" aria-label="搜索" title="搜索（Enter）">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+          <path d="M10.5 10.5 L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <div id="engine-menu" class="engine-menu" hidden></div>
+      <div id="bangs" class="bangs" hidden></div>
+    </div>
+
+    <section id="panel" class="panel" hidden>
+      <ul id="list" class="list" role="listbox"></ul>
+    </section>
+
+    <section id="chips-wrap" class="chips-wrap" hidden>
+      <button id="chips-toggle" class="chips-toggle" type="button" aria-expanded="false">
+        <span class="tri" id="chips-tri">▸</span>
+        <span id="chip-label"></span>
+      </button>
+      <div id="chips" class="chips" hidden></div>
+    </section>
+  </main>
+
+  <footer class="hint">
+    <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+    <span><kbd>↵</kbd> 打开</span>
+    <span><kbd>⌘/Ctrl</kbd>+<kbd>↵</kbd> 后台标签</span>
+    <span><kbd>⇧</kbd>+<kbd>↵</kbd> 搜全网</span>
+    <span><kbd>Tab</kbd> 换引擎</span>
+    <span><kbd>!</kbd> 补全站点</span>
+    <span><kbd>t 25m</kbd> 计时</span>
+    <span><kbd>Esc</kbd> 清空 / 遮罩</span>
+    <span class="local">本地 · 0 请求</span>
+  </footer>
+
+  <div id="veil" class="veil" hidden>
+    <span id="veil-text" class="veil-text"></span>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

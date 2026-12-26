@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="stylesheet" href="../newtab.css" />
+  <style>body{padding-top:24px} .stage{padding-top:0}</style>
+</head>
+<body>
+  <main class="stage">
+    <div class="tree" id="tree"></div>
+  </main>
+  <pre id="probe" style="font:11px monospace;padding:16px 24px;white-space:pre-wrap;color:#8a8f98"></pre>
+  <script>
+    function svg(w, h, fill) {
+      var s = "<svg xmlns='http://www.w3.org/2000/svg' width='" + w + "' height='" + h + "'><rect width='" + w + "' height='" + h + "' fill='" + fill + "'/></svg>";
+      return "data:image/svg+xml," + encodeURIComponent(s);
+    }
+    var rows = [
+      { kind: "leaf", img: svg(128, 32, "#4b8"), title: "宽图标 128x32 wordmark", time: "03:08" },
+      { kind: "leaf", img: svg(32, 32, "#e60"), title: "方形 32x32", time: "02:59" },
+      { kind: "leaf", img: svg(16, 48, "#06c"), title: "竖图 16x48", time: "02:59" },
+      { kind: "leaf", img: null, title: "无图标（字母兜底）", time: "02:59" },
+      { kind: "group", count: 3, title: "窗口 · 3 个标签", time: "02:59" },
+      { kind: "group", count: 12, title: "窗口 · 12 个标签", time: "02:58" }
+    ];
+
+    var tree = document.getElementById("tree");
+    rows.forEach(function (r) {
+      var node = document.createElement("div");
+      node.className = "node";
+      var row = document.createElement("div");
+      row.className = "node-row" + (r.kind === "group" ? " is-group" : "");
+      var twist = document.createElement("span");
+      twist.className = "twist";
+      twist.textContent = r.kind === "group" ? "\u25B8" : "";
+      row.appendChild(twist);
+      var box = document.createElement("span");
+      box.className = "favbox" + (r.kind === "group" ? " node-count" : "");
+      if (r.kind === "group") {
+        box.textContent = String(r.count);
+      } else {
+        var letter = document.createElement("span");
+        letter.className = "fav-letter";
+        letter.textContent = "H";
+        box.appendChild(letter);
+        if (r.img) {
+          var im = document.createElement("img");
+          im.alt = "";
+          im.addEventListener("load", function () { letter.hidden = true; });
+          im.src = r.img;
+          box.appendChild(im);
+        }
+      }
+      row.appendChild(box);
+      var t = document.createElement("span");
+      t.className = "node-title";
+      t.textContent = r.title;
+      row.appendChild(t);
+      var tm = document.createElement("span");
+      tm.className = "node-time";
+      tm.textContent = r.time;
+      row.appendChild(tm);
+      node.appendChild(row);
+      tree.appendChild(node);
+    });
+
+    setTimeout(function () {
+      var out = [];
+      document.querySelectorAll(".node-row").forEach(function (row, i) {
+        var box = row.querySelector(".favbox");
+        var img = row.querySelector("img");
+        var br = box.getBoundingClientRect();
+        var ir = img ? img.getBoundingClientRect() : null;
+        var t = row.querySelector(".node-title").getBoundingClientRect();
+        out.push("row" + i + " h=" + Math.round(row.getBoundingClientRect().height) +
+          " box=" + Math.round(br.x) + "," + Math.round(br.width) + "x" + Math.round(br.height) +
+          " img=" + (ir ? Math.round(ir.width) + "x" + Math.round(ir.height) + " over=" + Math.round(Math.max(0, ir.width - br.width) + Math.max(0, ir.height - br.height)) : "none") +
+          " imgOff=" + (ir ? Math.round(ir.x - br.x) : "-") + " titleX=" + Math.round(t.x));
+      });
+      document.getElementById("probe").textContent = out.join("\n");
+    }, 400);
+  </script>
+</body>
+</html>
